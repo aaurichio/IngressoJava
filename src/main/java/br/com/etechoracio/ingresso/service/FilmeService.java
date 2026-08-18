@@ -1,6 +1,7 @@
 package br.com.etechoracio.ingresso.service;
 
 import br.com.etechoracio.ingresso.dto.FilmeResponseDTO;
+import br.com.etechoracio.ingresso.dto.FilmeSessoesResponseDTO;
 import br.com.etechoracio.ingresso.entity.Filme;
 import br.com.etechoracio.ingresso.entity.Sessao;
 import br.com.etechoracio.ingresso.enums.SimNaoEnum;
@@ -31,10 +32,11 @@ public class FilmeService {
         return filmeMapper.toRespostaDTOList(result);
     }
 
-    public Optional<List<Sessao>> findByIdWithSessoes(Long id){
+    public Optional<FilmeSessoesResponseDTO> findByIdWithSessoes(Long id){
         return filmeRepository.findById(id).map(filme ->{
             var sessoes = SessaoRepository.findByIdFilme(id, LocalDateTime.now());
-            return sessoes;
+            filme.setSessoes(sessoes);
+            return filmeMapper.toSessoesResponseDTO(filme);
         });
     }
 

@@ -40,4 +40,6 @@ public class Sessao {
     @Column(name = "DT_EXCLUSAO")
     private LocalDateTime dataExclusao;
 
+
+
 }

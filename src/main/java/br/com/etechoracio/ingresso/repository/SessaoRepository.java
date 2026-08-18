@@ -11,6 +11,7 @@ public interface SessaoRepository extends JpaRepository<Sessao, Long> {
 
     @Query("SELECT s FROM Sessao s WHERE s.filme.id = :idFilme " +
             "AND s.data >= :date AND s.dataExclusao IS NULL")
-    List<Sessao> findByIdFilme(Long idFilme, LocalDateTime date);
+    List<Sessao> findByIdFilme(Long idFilme,
+                               LocalDateTime date);
 
 }

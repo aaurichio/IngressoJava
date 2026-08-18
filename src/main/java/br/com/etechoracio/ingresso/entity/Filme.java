@@ -61,4 +61,7 @@ public class Filme {
     @Column(name = "DT_EXCLUSAO")
     private LocalDateTime dataExclusao;
 
+    @Transient
+    private List<Sessao> sessoes;
+
 }
