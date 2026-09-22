@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+import java.util.function.LongConsumer;
 
 @RestController
 @RequestMapping("/filmes")
@@ -25,8 +25,8 @@ public class FilmeController {
     }
 
     @GetMapping("/{id}/sessoes")
-    public ResponseEntity<FilmeSessoesResponseDTO> findBySessoesFilmeId(@PathVariable Long id){
-        var result =  filmeService.findByIdWithSessoes(id);
+    public ResponseEntity<FilmeSessoesResponseDTO> findBySessoesByFilmeId(@PathVariable Long id){
+        var result = filmeService.findByIdWithSessoes(id);
         if(result.isPresent()){
             return ResponseEntity.ok(result.get());
         }else{

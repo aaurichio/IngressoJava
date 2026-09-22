@@ -2,7 +2,6 @@ package br.com.etechoracio.ingresso.service;
 
 import br.com.etechoracio.ingresso.dto.FilmeResponseDTO;
 import br.com.etechoracio.ingresso.dto.FilmeSessoesResponseDTO;
-import br.com.etechoracio.ingresso.entity.Filme;
 import br.com.etechoracio.ingresso.entity.Sessao;
 import br.com.etechoracio.ingresso.enums.SimNaoEnum;
 import br.com.etechoracio.ingresso.mapper.FilmeMapper;
@@ -25,7 +24,7 @@ public class FilmeService {
     private FilmeMapper filmeMapper;
 
     @Autowired
-    private SessaoRepository SessaoRepository;
+    private SessaoRepository sessaoRepository;
 
     public List<FilmeResponseDTO> findByEmCartaz() {
         var result = filmeRepository.findByEmCartazAndDataExclusaoIsNull(SimNaoEnum.S);
@@ -34,7 +33,7 @@ public class FilmeService {
 
     public Optional<FilmeSessoesResponseDTO> findByIdWithSessoes(Long id){
         return filmeRepository.findById(id).map(filme ->{
-            var sessoes = SessaoRepository.findByIdFilme(id, LocalDateTime.now());
+            var sessoes = sessaoRepository.findByIdFilme(id, LocalDateTime.now());
             filme.setSessoes(sessoes);
             return filmeMapper.toSessoesResponseDTO(filme);
         });
